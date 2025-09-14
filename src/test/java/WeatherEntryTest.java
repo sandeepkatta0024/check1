@@ -1,31 +1,29 @@
-import org.junit.Test;
-import java.time.Instant;
 import static org.junit.Assert.*;
+import org.junit.Test;
+
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 
 public class WeatherEntryTest {
 
     @Test
-    public void testGettersSetters() {
-        WeatherEntry entry = new WeatherEntry();
-        entry.setId("ID1");
-        entry.setAirTemp(25.5);
-        entry.setLamportTime(10);
+    public void testParseFromFile() throws IOException {
+        File tempFile = File.createTempFile("weather", ".txt");
+        try (FileWriter fw = new FileWriter(tempFile)) {
+            fw.write("id:IDS123\n");
+            fw.write("name:TestCity\n");
+            fw.write("state:TS\n");
+            fw.write("lat:10.5\n");
+            fw.write("lon:20.5\n");
+            fw.write("air_temp:25.4\n");
+        }
 
-        assertEquals("ID1", entry.getId());
-        assertEquals(25.5, entry.getAirTemp(), 0.001);
-        assertEquals(10, entry.getLamportTime());
-    }
+        WeatherEntry entry = ContentServer.parseFromFile(tempFile);
 
-    @Test
-    public void testLastUpdatedEpoch() {
-        WeatherEntry entry = new WeatherEntry();
-        long before = Instant.now().toEpochMilli();
-        entry.refreshLastUpdated();
-        long after = entry.getLastUpdatedEpoch();
-        assertTrue(after >= before);
-
-        // Test setter
-        entry.setLastUpdatedEpoch(123456789L);
-        assertEquals(123456789L, entry.getLastUpdatedEpoch());
+        assertEquals("IDS123", entry.getId());
+        assertEquals("TestCity", entry.getName());
+        assertEquals(10.5, entry.getLat(), 0.001);
+        assertEquals(25.4, entry.getAirTemp(), 0.001);
     }
 }

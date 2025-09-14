@@ -1,23 +1,17 @@
-[
-  {
-    "id": "IDS60901",
-    "name": "Adelaide (West Terrace /  ngayirdapira)",
-    "state": "SA",
-    "timeZone": "CST",
-    "lat": -34.9,
-    "lon": 138.6,
-    "localDateTime": "15/04:00pm",
-    "localDateTimeFull": "20230715160000",
-    "airTemp": 13.3,
-    "apparentTemp": 9.5,
-    "cloud": "Partly cloudy",
-    "dewpt": 5.7,
-    "press": 1023.9,
-    "relHum": 60,
-    "windDir": "S",
-    "windSpdKmh": 15,
-    "windSpdKt": 8,
-    "lamportTime": 0,
-    "lastUpdatedEpoch": 1694685600000
-  }
-]
+id:SYD001
+name:Sydney
+state:NSW
+time_zone:AEST
+lat:-33.8675
+lon:151.2070
+local_date_time:15/04:00pm
+local_date_time_full:20250914160000
+air_temp:22.5
+apparent_t:21.0
+cloud:Sunny
+dewpt:10.2
+press:1012.8
+rel_hum:60
+wind_dir:E
+wind_spd_kmh:12
+wind_spd_kt:6
